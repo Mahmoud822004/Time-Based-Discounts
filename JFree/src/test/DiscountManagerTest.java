@@ -62,8 +62,8 @@ public class DiscountManagerTest {
     public void testCalculatePriceWhenDiscountsSeasonIsTrueAndSpecialWeekIsFalse() throws Exception {
         boolean isDiscountsSeason = true;
         double originalPrice = 200.0;
-        int discountPercentage = 7; // returning 7 directly as per current implementation
-        double expectedPrice = originalPrice * discountPercentage; // so 200 * 7 = 1400
+        int discountPercentage = 7; // 7% off in a regular (even) discount week
+        double expectedPrice = 186.0; // 200 - 7% = 186
 
         Mockery mockingContext = new Mockery();
         IDiscountCalculator mockedDependency = mockingContext.mock(IDiscountCalculator.class);

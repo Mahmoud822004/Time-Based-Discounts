@@ -17,6 +17,6 @@ public class DiscountManager {
         if (discountCalculator.isTheSpecialWeek())
             return price * .8;
 
-        return price * discountCalculator.getDiscountPercentage();
+        return price * (1 - discountCalculator.getDiscountPercentage() / 100.0);
     }
 }

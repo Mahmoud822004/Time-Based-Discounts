@@ -18,7 +18,7 @@ public class YearTest {
     @Test
     public void testYearDefaultCtor() {
         arrange();
-        assertEquals(2025, year.getYear());
+        assertEquals(java.time.Year.now().getValue(), year.getYear());
     }
 
     @Test
@@ -56,8 +56,8 @@ public class YearTest {
     }
 
     @Test
-    public void testPreviousYearBefore1900(){
-        year = new Year(1900);
+    public void testPreviousYearAtLowerBound(){
+        year = new Year(-9999);
         Year prev = (Year) year.previous();
         assertNull(prev);
     }
@@ -158,9 +158,8 @@ public class YearTest {
         assertEquals(new Year(2022),parsedYear);
     }
 
-    @Test
+    @Test(expected = org.jfree.data.time.TimePeriodFormatException.class)
     public void testParseYearInvalidString(){
-        Year parsedYear = Year.parseYear("ABCDEFG");
-        assertNull(parsedYear);
+        Year.parseYear("ABCDEFG");
     }
 }
